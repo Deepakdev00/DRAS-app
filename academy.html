@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Academy — DRAS Digital Risk Academy & Advisory</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --off-black: #111111;
+      --deep: #161616;
+      --orange: #FF5A00;
+      --orange-light: #FF7A30;
+      --orange-dim: rgba(255,90,0,0.12);
+      --white: #F5F0EB;
+      --gray: #2a2a2a;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--font-body); overflow-x: hidden; }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.35;
+    }
+
+    /* NAVBAR */
+    .navbar-custom {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 2rem; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,90,0,0.15);
+      background: rgba(10,10,10,0.92); backdrop-filter: blur(16px);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo .logo-mark {
+      width: 36px; height: 36px; background: var(--orange);
+      clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 14px; color: #fff;
+    }
+    .nav-logo .logo-text { font-family: var(--font-display); font-size: 22px; letter-spacing: 2px; color: var(--white); }
+    .nav-logo .logo-text span { color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(245,240,235,0.6); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange); color: #fff !important; padding: 8px 20px;
+      font-size: 10px !important; letter-spacing: 2px;
+      clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      min-height: 70vh;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      background: var(--off-black);
+    }
+
+    .page-hero::before {
+      content: 'ACADEMY';
+      position: absolute;
+      bottom: -8%;
+      left: -1%;
+      font-family: var(--font-display);
+      font-size: clamp(90px, 16vw, 200px);
+      color: rgba(255,90,0,0.04);
+      letter-spacing: 10px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* dot pattern */
+    .hero-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,90,0,0.15) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.5;
+    }
+
+    .hero-orange-bar {
+      position: absolute;
+      top: 72px;
+      right: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--orange);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 0 5rem;
+    }
+
+    .breadcrumb-custom {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(245,240,235,0.4); margin-bottom: 1.5rem;
+      display: flex; gap: 10px; align-items: center;
+    }
+    .breadcrumb-custom a { color: var(--orange); text-decoration: none; }
+    .breadcrumb-custom span { color: rgba(255,255,255,0.2); }
+
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 9vw, 120px);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+    .page-hero h1 em { font-style: normal; color: var(--orange); }
+
+    .hero-meta-row {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hero-pill {
+      background: var(--orange-dim);
+      border: 1px solid rgba(255,90,0,0.3);
+      padding: 8px 18px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(245,240,235,0.5);
+      max-width: 500px;
+    }
+
+    /* FILTER NAV */
+    .academy-nav {
+      position: sticky;
+      top: 72px;
+      z-index: 100;
+      background: var(--deep);
+      border-bottom: 1px solid rgba(255,90,0,0.15);
+    }
+
+    .academy-nav ul {
+      list-style: none;
+      display: flex;
+      overflow-x: auto;
+    }
+
+    .academy-nav ul li a {
+      display: block;
+      padding: 18px 28px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.4);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .academy-nav ul li a:hover,
+    .academy-nav ul li a.active { color: var(--orange); border-color: var(--orange); }
+
+    /* LEARNING PATHS */
+    .paths-strip { background: var(--orange); padding: 2.5rem 0; }
+
+    .paths-grid {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+    }
+
+    .path-item {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px 24px;
+      background: rgba(0,0,0,0.15);
+      min-width: 180px;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    .path-item:hover { background: rgba(0,0,0,0.3); }
+
+    .path-item .p-icon {
+      font-size: 24px;
+    }
+
+    .path-item .p-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .path-item .p-count {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* SECTION COMMON */
+    .section-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--orange);
+      display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: rgba(255,90,0,0.25); }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 64px);
+      letter-spacing: 1px; line-height: 1; color: var(--white);
+    }
+
+    .btn-primary-custom {
+      background: var(--orange); color: #fff; border: none;
+      padding: 14px 32px; font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+      transition: background 0.25s, transform 0.2s; display: inline-block;
+    }
+    .btn-primary-custom:hover { background: var(--orange-light); color: #fff; transform: translateY(-2px); }
+
+    .btn-outline-custom {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(245,240,235,0.25);
+      padding: 14px 32px; font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      transition: border-color 0.25s, color 0.25s; display: inline-block;
+    }
+    .btn-outline-custom:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* COURSES SECTION */
+    .courses-section { padding: 8rem 0; background: var(--black); }
+
+    .course-card-v2 {
+      background: var(--deep);
+      border: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      height: 100%;
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative;
+    }
+    .course-card-v2:hover { transform: translateY(-6px); border-color: rgba(255,90,0,0.35); }
+
+    .cc-header {
+      padding: 32px 28px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+    }
+
+    .cc-level {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: inline-block;
+      padding: 3px 10px;
+    }
+
+    .cc-level.beginner { color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+    .cc-level.intermediate { color: var(--orange); border: 1px solid rgba(255,90,0,0.3); }
+    .cc-level.advanced { color: #f472b6; border: 1px solid rgba(244,114,182,0.3); }
+    .cc-level.executive { color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); }
+
+    .cc-header h4 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .cc-header .cc-sub {
+      font-size: 12px;
+      color: rgba(245,240,235,0.4);
+      line-height: 1.6;
+    }
+
+    .cc-body { padding: 20px 28px; }
+
+    .cc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1.2rem;
+    }
+
+    .cc-tag {
+      background: rgba(255,90,0,0.08);
+      border: 1px solid rgba(255,90,0,0.15);
+      padding: 3px 10px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.5);
+    }
+
+    .cc-details {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cc-detail {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.35);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cc-detail .dd { color: var(--orange); font-size: 12px; }
+
+    .cc-enroll {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .cc-price {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--white);
+    }
+    .cc-price small { font-family: var(--font-mono); font-size: 9px; color: rgba(245,240,235,0.35); letter-spacing: 1px; text-transform: uppercase; display: block; }
+
+    .cc-btn {
+      background: var(--orange);
+      color: #fff;
+      padding: 10px 20px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+      transition: background 0.2s;
+    }
+    .cc-btn:hover { background: var(--orange-light); color: #fff; }
+
+    /* FEATURED COURSE */
+    .featured-course {
+      background: var(--deep);
+      border: 1px solid rgba(255,90,0,0.25);
+      padding: 0;
+      overflow: hidden;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .featured-course::before {
+      content: 'FEATURED';
+      position: absolute;
+      top: 24px; left: 24px;
+      background: var(--orange);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 5px 12px;
+      z-index: 2;
+    }
+
+    .fc-visual {
+      height: 100%;
+      min-height: 340px;
+      background: linear-gradient(135deg, #1a0800, #0a0a0a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fc-visual .fc-icon {
+      font-family: var(--font-display);
+      font-size: 180px;
+      color: rgba(255,90,0,0.08);
+      line-height: 1;
+    }
+
+    .fc-visual .fc-badge {
+      position: absolute;
+      bottom: 24px; right: 24px;
+      width: 80px; height: 80px;
+      background: var(--orange);
+      clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .fc-content { padding: 3rem; }
+
+    .fc-content h3 {
+      font-family: var(--font-display);
+      font-size: 40px;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 1rem;
+      margin-top: 2rem;
+    }
+
+    .fc-content p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(245,240,235,0.5);
+      margin-bottom: 2rem;
+    }
+
+    .fc-modules { margin-bottom: 2rem; }
+
+    .fc-module {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 12px;
+      color: rgba(245,240,235,0.5);
+    }
+
+    .fc-module::before {
+      content: '→';
+      color: var(--orange);
+      font-size: 14px;
+    }
+
+    /* PROGRAMS SECTION */
+    .programs-section { padding: 8rem 0; background: var(--deep); }
+
+    .program-card {
+      background: var(--off-black);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 40px;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .program-card:hover { border-color: rgba(255,90,0,0.35); transform: translateY(-4px); }
+
+    .program-card .pc-num {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-family: var(--font-display);
+      font-size: 80px;
+      color: rgba(255,90,0,0.05);
+      line-height: 1;
+    }
+
+    .pc-duration {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+
+    .program-card h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .program-card p {
+      font-size: 12px;
+      line-height: 1.8;
+      color: rgba(245,240,235,0.45);
+      margin-bottom: 1.5rem;
+    }
+
+    .pc-outcomes { margin-bottom: 2rem; }
+
+    .pc-outcome {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: rgba(245,240,235,0.5);
+      padding: 6px 0;
+    }
+
+    .pc-outcome::before {
+      content: '✓';
+      color: var(--orange);
+      font-weight: bold;
+      min-width: 16px;
+    }
+
+    /* CERTIFICATIONS SECTION */
+    .certs-section { padding: 8rem 0; background: var(--black); }
+
+    .cert-table-wrap {
+      background: var(--deep);
+      border: 1px solid rgba(255,90,0,0.1);
+      overflow: hidden;
+    }
+
+    .cert-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cert-table thead tr {
+      background: var(--orange);
+    }
+
+    .cert-table thead th {
+      padding: 16px 24px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      text-align: left;
+      font-weight: 400;
+    }
+
+    .cert-table tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.2s;
+    }
+
+    .cert-table tbody tr:hover { background: rgba(255,90,0,0.05); }
+
+    .cert-table tbody td {
+      padding: 20px 24px;
+      font-size: 12px;
+      color: rgba(245,240,235,0.6);
+    }
+
+    .cert-table .cert-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    .cert-table .cert-badge {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border: 1px solid;
+    }
+
+    .cert-badge.global { color: #4ade80; border-color: rgba(74,222,128,0.3); }
+    .cert-badge.regional { color: var(--orange); border-color: rgba(255,90,0,0.3); }
+    .cert-badge.specialist { color: #60a5fa; border-color: rgba(96,165,250,0.3); }
+
+    .cert-table .enroll-link {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .cert-table .enroll-link:hover { gap: 12px; }
+    .cert-table .enroll-link::after { content: '→'; font-size: 14px; }
+
+    /* PRO DEV SECTION */
+    .prodev-section { padding: 8rem 0; background: var(--deep); }
+
+    .prodev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,90,0,0.08);
+    }
+
+    .pd-cell {
+      background: var(--off-black);
+      padding: 2.5rem;
+      transition: background 0.3s;
+    }
+
+    .pd-cell:hover { background: rgba(255,90,0,0.08); }
+
+    .pd-cell .pd-icon {
+      font-size: 32px;
+      margin-bottom: 1.2rem;
+    }
+
+    .pd-cell h4 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .pd-cell p {
+      font-size: 12px;
+      line-height: 1.8;
+      color: rgba(245,240,235,0.45);
+    }
+
+    /* STATS */
+    .academy-stats {
+      background: var(--off-black);
+      border-top: 1px solid rgba(255,90,0,0.1);
+      border-bottom: 1px solid rgba(255,90,0,0.1);
+      padding: 4rem 0;
+    }
+
+    .stat-col { text-align: center; }
+
+    .stat-col .s-val {
+      font-family: var(--font-display);
+      font-size: 56px;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .stat-col .s-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.35);
+      margin-top: 6px;
+    }
+
+    /* ENROLL CTA */
+    .enroll-cta {
+      padding: 8rem 0;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .enroll-cta::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(255,90,0,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 60%, rgba(255,90,0,0.04) 0%, transparent 60%);
+    }
+
+    .enroll-cta-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .enroll-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 72px);
+      letter-spacing: 2px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .enroll-cta h2 em { font-style: normal; color: var(--orange); }
+
+    .enroll-cta p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(245,240,235,0.5);
+      margin-bottom: 2.5rem;
+    }
+
+    .form-box {
+      background: var(--deep);
+      border: 1px solid rgba(255,90,0,0.2);
+      padding: 2.5rem;
+    }
+
+    .form-box h4 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+
+    .form-group label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.4);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: var(--off-black);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--orange); }
+
+    .form-group select option { background: var(--off-black); }
+
+    /* FOOTER */
+    footer {
+      background: var(--off-black); padding: 5rem 0 2rem;
+      border-top: 1px solid rgba(255,90,0,0.15);
+    }
+    .footer-logo-text { font-family: var(--font-display); font-size: 32px; letter-spacing: 3px; color: var(--white); margin-bottom: 1rem; }
+    .footer-logo-text span { color: var(--orange); }
+    footer p.tagline { font-size: 12px; color: rgba(245,240,235,0.35); line-height: 1.7; max-width: 260px; }
+    .footer-col h5 { font-family: var(--font-mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 1.5rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.8rem; }
+    .footer-col ul li a { font-size: 12px; color: rgba(245,240,235,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--orange); }
+    .footer-bottom { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,235,0.2); }
+
+    /* FADE UP */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 991px) {
+      .navbar-custom .nav-links { display: none; }
+      .prodev-grid { grid-template-columns: 1fr 1fr; }
+      .enroll-cta-inner { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      .prodev-grid { grid-template-columns: 1fr; }
+      .cert-table thead { display: none; }
+      .cert-table tbody td { display: block; padding: 8px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar-custom">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark">D</div>
+      <div class="logo-text">DR<span>A</span>S</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advisory.html">Advisory</a></li>
+      <li><a href="academy.html" class="active">Academy</a></li>
+      <li><a href="index.html#innovation">Innovation</a></li>
+      <li><a href="#enroll" class="nav-cta">Enroll Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="hero-dots"></div>
+    <div class="hero-orange-bar"></div>
+    <div class="container page-hero-content">
+      <div class="breadcrumb-custom">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Academy</span>
+      </div>
+      <h1>DRAS<br/><em>ACADEMY</em></h1>
+      <div class="hero-meta-row">
+        <p class="hero-desc">World-class digital risk education — from foundational courses to executive certification programs. Learn from practitioners. Earn credentials that matter.</p>
+        <div class="hero-pill">30+ Courses</div>
+        <div class="hero-pill">6 Certifications</div>
+        <div class="hero-pill">CPD Accredited</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMY NAV -->
+  <nav class="academy-nav">
+    <ul>
+      <li><a href="#courses" class="active">Courses</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#prodev">Pro Development</a></li>
+      <li><a href="#enroll">Enroll</a></li>
+    </ul>
+  </nav>
+
+  <!-- LEARNING PATHS STRIP -->
+  <div class="paths-strip">
+    <div class="container">
+      <div class="paths-grid">
+        <div class="path-item">
+          <div class="p-icon">🛡️</div>
+          <div class="p-title">RISK MANAGEMENT</div>
+          <div class="p-count">8 Courses</div>
+        </div>
+        <div class="path-item">
+          <div class="p-icon">🔐</div>
+          <div class="p-title">CYBER SECURITY</div>
+          <div class="p-count">7 Courses</div>
+        </div>
+        <div class="path-item">
+          <div class="p-icon">🤖</div>
+          <div class="p-title">AI GOVERNANCE</div>
+          <div class="p-count">5 Courses</div>
+        </div>
+        <div class="path-item">
+          <div class="p-icon">📋</div>
+          <div class="p-title">COMPLIANCE</div>
+          <div class="p-count">6 Courses</div>
+        </div>
+        <div class="path-item">
+          <div class="p-icon">👔</div>
+          <div class="p-title">LEADERSHIP</div>
+          <div class="p-count">4 Courses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSES SECTION -->
+  <section class="courses-section" id="courses">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-5">
+          <div class="section-label">Courses</div>
+          <h2 class="section-title">INDIVIDUAL<br/>COURSES</h2>
+        </div>
+        <div class="col-lg-5 offset-lg-2 d-flex align-items-end">
+          <p style="font-size:14px;line-height:1.8;color:rgba(245,240,235,0.5)">Modular, intensive courses designed for working professionals. Complete in weeks, apply immediately.</p>
+        </div>
+      </div>
+
+      <!-- FEATURED COURSE -->
+      <div class="featured-course fade-up">
+        <div class="row g-0">
+          <div class="col-lg-5">
+            <div class="fc-visual">
+              <div class="fc-icon">⚙</div>
+              <div class="fc-badge">NEW<br/>2025</div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="fc-content">
+              <span class="cc-level intermediate">Intermediate</span>
+              <h3>CERTIFIED DIGITAL<br/>RISK ANALYST</h3>
+              <p>The definitive program for professionals seeking mastery in enterprise risk frameworks, threat modelling, audit methodologies, and risk reporting. Globally recognized, practically grounded.</p>
+              <div class="fc-modules">
+                <div class="fc-module">Module 1: Risk Framework Foundations (ISO 31000, COSO)</div>
+                <div class="fc-module">Module 2: Quantitative Risk Assessment & FAIR Methodology</div>
+                <div class="fc-module">Module 3: Digital Risk Identification & Threat Modelling</div>
+                <div class="fc-module">Module 4: Risk Reporting & Executive Communication</div>
+                <div class="fc-module">Module 5: Practical Risk Audit (Case Study)</div>
+              </div>
+              <div class="d-flex gap-3 align-items-center flex-wrap">
+                <a href="#enroll" class="btn-primary-custom">Enroll Now</a>
+                <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,235,0.35);">6 Weeks · Online · CPD 30hrs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE GRID -->
+      <div class="row g-4 mt-2">
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="course-card-v2">
+            <div class="cc-header">
+              <span class="cc-level beginner">Beginner</span>
+              <h4>FOUNDATIONS OF DIGITAL RISK</h4>
+              <p class="cc-sub">The essential primer for understanding digital risk in modern organizations. No prior experience needed.</p>
+            </div>
+            <div class="cc-body">
+              <div class="cc-tags">
+                <div class="cc-tag">Risk Basics</div>
+                <div class="cc-tag">Digital</div>
+                <div class="cc-tag">Governance</div>
+              </div>
+              <div class="cc-details">
+                <div class="cc-detail"><span class="dd">◆</span> 3 Weeks</div>
+                <div class="cc-detail"><span class="dd">◆</span> Online</div>
+                <div class="cc-detail"><span class="dd">◆</span> 15 CPD</div>
+              </div>
+              <div class="cc-enroll">
+                <div class="cc-price"><small>Starting From</small>₹12,999</div>
+                <a href="#enroll" class="cc-btn">Enroll</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:0.1s">
+          <div class="course-card-v2">
+            <div class="cc-header">
+              <span class="cc-level intermediate">Intermediate</span>
+              <h4>CYBER RESILIENCE FUNDAMENTALS</h4>
+              <p class="cc-sub">Build and test cyber resilience capabilities across people, process, and technology dimensions.</p>
+            </div>
+            <div class="cc-body">
+              <div class="cc-tags">
+                <div class="cc-tag">Cyber</div>
+                <div class="cc-tag">BCM</div>
+                <div class="cc-tag">IR Planning</div>
+              </div>
+              <div class="cc-details">
+                <div class="cc-detail"><span class="dd">◆</span> 5 Weeks</div>
+                <div class="cc-detail"><span class="dd">◆</span> Hybrid</div>
+                <div class="cc-detail"><span class="dd">◆</span> 25 CPD</div>
+              </div>
+              <div class="cc-enroll">
+                <div class="cc-price"><small>Starting From</small>₹18,499</div>
+                <a href="#enroll" class="cc-btn">Enroll</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:0.2s">
+          <div class="course-card-v2">
+            <div class="cc-header">
+              <span class="cc-level advanced">Advanced</span>
+              <h4>AI GOVERNANCE & RISK MANAGEMENT</h4>
+              <p class="cc-sub">Navigate AI ethics, algorithmic accountability, model risk, and emerging AI regulations globally.</p>
+            </div>
+            <div class="cc-body">
+              <div class="cc-tags">
+                <div class="cc-tag">AI Risk</div>
+                <div class="cc-tag">EU AI Act</div>
+                <div class="cc-tag">MLOps</div>
+              </div>
+              <div class="cc-details">
+                <div class="cc-detail"><span class="dd">◆</span> 8 Weeks</div>
+                <div class="cc-detail"><span class="dd">◆</span> Online</div>
+                <div class="cc-detail"><span class="dd">◆</span> 40 CPD</div>
+              </div>
+              <div class="cc-enroll">
+                <div class="cc-price"><small>Starting From</small>₹24,999</div>
+                <a href="#enroll" class="cc-btn">Enroll</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:0.0s">
+          <div class="course-card-v2">
+            <div class="cc-header">
+              <span class="cc-level intermediate">Intermediate</span>
+              <h4>GDPR & DATA PRIVACY COMPLIANCE</h4>
+              <p class="cc-sub">Practical guide to GDPR, DPDPA, and global privacy laws for compliance officers and DPOs.</p>
+            </div>
+            <div class="cc-body">
+              <div class="cc-tags">
+                <div class="cc-tag">GDPR</div>
+                <div class="cc-tag">DPDPA</div>
+                <div class="cc-tag">Privacy</div>
+              </div>
+              <div class="cc-details">
+                <div class="cc-detail"><span class="dd">◆</span> 4 Weeks</div>
+                <div class="cc-detail"><span class="dd">◆</span> Online</div>
+                <div class="cc-detail"><span class="dd">◆</span> 20 CPD</div>
+              </div>
+              <div class="cc-enroll">
+                <div class="cc-price"><small>Starting From</small>₹15,999</div>
+                <a href="#enroll" class="cc-btn">Enroll</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:0.1s">
+          <div class="course-card-v2">
+            <div class="cc-header">
+              <span class="cc-level executive">Executive</span>
+              <h4>BOARD-LEVEL RISK GOVERNANCE</h4>
+              <p class="cc-sub">For board members and C-suite: risk oversight, risk appetite setting, and governance accountability.</p>
+            </div>
+            <div class="cc-body">
+              <div class="cc-tags">
+                <div class="cc-tag">Board</div>
+                <div class="cc-tag">Governance</div>
+                <div class="cc-tag">Strategy</div>
+              </div>
+              <div class="cc-details">
+                <div class="cc-detail"><span class="dd">◆</span> 2 Days</div>
+                <div class="cc-detail"><span class="dd">◆</span> In-Person</div>
+                <div class="cc-detail"><span class="dd">◆</span> 16 CPD</div>
+              </div>
+              <div class="cc-enroll">
+                <div class="cc-price"><small>Starting From</small>₹35,000</div>
+                <a href="#enroll" class="cc-btn">Enroll</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:0.2s">
+          <div class="course-card-v2">
+            <div class="cc-header">
+              <span class="cc-level advanced">Advanced</span>
+              <h4>THIRD-PARTY & SUPPLY CHAIN RISK</h4>
+              <p class="cc-sub">Master TPRM frameworks, vendor risk assessment, and supply chain due diligence programs.</p>
+            </div>
+            <div class="cc-body">
+              <div class="cc-tags">
+                <div class="cc-tag">TPRM</div>
+                <div class="cc-tag">Supply Chain</div>
+                <div class="cc-tag">Due Diligence</div>
+              </div>
+              <div class="cc-details">
+                <div class="cc-detail"><span class="dd">◆</span> 5 Weeks</div>
+                <div class="cc-detail"><span class="dd">◆</span> Online</div>
+                <div class="cc-detail"><span class="dd">◆</span> 25 CPD</div>
+              </div>
+              <div class="cc-enroll">
+                <div class="cc-price"><small>Starting From</small>₹19,999</div>
+                <a href="#enroll" class="cc-btn">Enroll</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMY STATS -->
+  <section class="academy-stats">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-lg-3 fade-up"><div class="stat-col"><div class="s-val">12K+</div><div class="s-label">Professionals Trained</div></div></div>
+        <div class="col-6 col-lg-3 fade-up" style="transition-delay:0.1s"><div class="stat-col"><div class="s-val">30+</div><div class="s-label">Courses Available</div></div></div>
+        <div class="col-6 col-lg-3 fade-up" style="transition-delay:0.2s"><div class="stat-col"><div class="s-val">6</div><div class="s-label">Certifications</div></div></div>
+        <div class="col-6 col-lg-3 fade-up" style="transition-delay:0.3s"><div class="stat-col"><div class="s-val">94%</div><div class="s-label">Learner Satisfaction</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS SECTION -->
+  <section class="programs-section" id="programs">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-5">
+          <div class="section-label">Programs</div>
+          <h2 class="section-title">STRUCTURED<br/>PROGRAMS</h2>
+        </div>
+        <div class="col-lg-5 offset-lg-2 d-flex align-items-end">
+          <p style="font-size:14px;line-height:1.8;color:rgba(245,240,235,0.5)">Multi-module programs delivering deep expertise with cohort learning, mentorship, and real-world projects.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="program-card">
+            <div class="pc-num">01</div>
+            <div class="pc-duration">12 Weeks · Hybrid</div>
+            <h3>CYBER RESILIENCE LEADERSHIP PROGRAM</h3>
+            <p>An intensive leadership program combining cyber strategy, technical understanding, and organizational resilience for senior professionals and aspiring CISOs.</p>
+            <div class="pc-outcomes">
+              <div class="pc-outcome">Design enterprise cyber resilience frameworks</div>
+              <div class="pc-outcome">Lead incident response at executive level</div>
+              <div class="pc-outcome">Build security culture from C-suite down</div>
+              <div class="pc-outcome">CISO readiness assessment and coaching</div>
+            </div>
+            <a href="#enroll" class="btn-primary-custom">Apply Now</a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:0.1s">
+          <div class="program-card">
+            <div class="pc-num">02</div>
+            <div class="pc-duration">16 Weeks · Online</div>
+            <h3>ENTERPRISE RISK MANAGEMENT PROGRAM</h3>
+            <p>A comprehensive deep-dive into modern ERM — strategy, culture, quantification, and governance — for risk professionals seeking to lead at enterprise level.</p>
+            <div class="pc-outcomes">
+              <div class="pc-outcome">Build and lead enterprise risk functions</div>
+              <div class="pc-outcome">Implement risk quantification using FAIR</div>
+              <div class="pc-outcome">Create board-ready risk reporting</div>
+              <div class="pc-outcome">Drive risk-informed decision making</div>
+            </div>
+            <a href="#enroll" class="btn-primary-custom">Apply Now</a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:0.2s">
+          <div class="program-card">
+            <div class="pc-num">03</div>
+            <div class="pc-duration">10 Weeks · Online</div>
+            <h3>AI RISK & GOVERNANCE LEADERSHIP</h3>
+            <p>Purpose-built for risk leaders, compliance officers, and technologists navigating the fast-evolving landscape of AI governance and responsible AI deployment.</p>
+            <div class="pc-outcomes">
+              <div class="pc-outcome">Design AI governance frameworks</div>
+              <div class="pc-outcome">Navigate EU AI Act & global regulation</div>
+              <div class="pc-outcome">Lead AI model risk review processes</div>
+              <div class="pc-outcome">Build Responsible AI culture</div>
+            </div>
+            <a href="#enroll" class="btn-primary-custom">Apply Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS SECTION -->
+  <section class="certs-section" id="certifications">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-5">
+          <div class="section-label">Certifications</div>
+          <h2 class="section-title">RECOGNIZED<br/>CREDENTIALS</h2>
+        </div>
+        <div class="col-lg-5 offset-lg-2 d-flex align-items-end">
+          <p style="font-size:14px;line-height:1.8;color:rgba(245,240,235,0.5)">DRAS certifications are recognized by leading organizations globally and carry CPD accreditation.</p>
+        </div>
+      </div>
+
+      <div class="cert-table-wrap fade-up">
+        <table class="cert-table">
+          <thead>
+            <tr>
+              <th>Certification</th>
+              <th>Level</th>
+              <th>Duration</th>
+              <th>Format</th>
+              <th>CPD Hours</th>
+              <th>Recognition</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="cert-name">CDRA</div><div style="font-size:10px;color:rgba(245,240,235,0.3);margin-top:3px;">Certified Digital Risk Analyst</div></td>
+              <td><span class="cert-badge intermediate">Intermediate</span></td>
+              <td>6 Weeks</td>
+              <td>Online</td>
+              <td>30 hrs</td>
+              <td><span class="cert-badge global">Global</span></td>
+              <td><a href="#enroll" class="enroll-link">Enroll</a></td>
+            </tr>
+            <tr>
+              <td><div class="cert-name">CCRL</div><div style="font-size:10px;color:rgba(245,240,235,0.3);margin-top:3px;">Certified Cyber Resilience Leader</div></td>
+              <td><span class="cert-badge advanced">Advanced</span></td>
+              <td>12 Weeks</td>
+              <td>Hybrid</td>
+              <td>60 hrs</td>
+              <td><span class="cert-badge global">Global</span></td>
+              <td><a href="#enroll" class="enroll-link">Enroll</a></td>
+            </tr>
+            <tr>
+              <td><div class="cert-name">CAIG</div><div style="font-size:10px;color:rgba(245,240,235,0.3);margin-top:3px;">Certified AI Governance Professional</div></td>
+              <td><span class="cert-badge advanced">Advanced</span></td>
+              <td>8 Weeks</td>
+              <td>Online</td>
+              <td>40 hrs</td>
+              <td><span class="cert-badge global">Global</span></td>
+              <td><a href="#enroll" class="enroll-link">Enroll</a></td>
+            </tr>
+            <tr>
+              <td><div class="cert-name">CDPO</div><div style="font-size:10px;color:rgba(245,240,235,0.3);margin-top:3px;">Certified Data Privacy Officer</div></td>
+              <td><span class="cert-badge intermediate">Intermediate</span></td>
+              <td>6 Weeks</td>
+              <td>Online</td>
+              <td>30 hrs</td>
+              <td><span class="cert-badge regional">Regional</span></td>
+              <td><a href="#enroll" class="enroll-link">Enroll</a></td>
+            </tr>
+            <tr>
+              <td><div class="cert-name">CTPR</div><div style="font-size:10px;color:rgba(245,240,235,0.3);margin-top:3px;">Certified Third-Party Risk Manager</div></td>
+              <td><span class="cert-badge intermediate">Intermediate</span></td>
+              <td>5 Weeks</td>
+              <td>Online</td>
+              <td>25 hrs</td>
+              <td><span class="cert-badge specialist">Specialist</span></td>
+              <td><a href="#enroll" class="enroll-link">Enroll</a></td>
+            </tr>
+            <tr>
+              <td><div class="cert-name">CERM</div><div style="font-size:10px;color:rgba(245,240,235,0.3);margin-top:3px;">Certified Enterprise Risk Manager</div></td>
+              <td><span class="cert-badge advanced">Advanced</span></td>
+              <td>16 Weeks</td>
+              <td>Hybrid</td>
+              <td>80 hrs</td>
+              <td><span class="cert-badge global">Global</span></td>
+              <td><a href="#enroll" class="enroll-link">Enroll</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRO DEV SECTION -->
+  <section class="prodev-section" id="prodev">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-5">
+          <div class="section-label">Professional Development</div>
+          <h2 class="section-title">GROW YOUR<br/>CAREER</h2>
+        </div>
+        <div class="col-lg-5 offset-lg-2 d-flex align-items-end">
+          <p style="font-size:14px;line-height:1.8;color:rgba(245,240,235,0.5)">Beyond courses — coaching, workshops, and community to accelerate your professional growth in digital risk.</p>
+        </div>
+      </div>
+
+      <div class="prodev-grid fade-up">
+        <div class="pd-cell">
+          <div class="pd-icon">🎯</div>
+          <h4>EXECUTIVE COACHING</h4>
+          <p>One-on-one coaching with senior risk practitioners. Goal setting, leadership development, and career pathway planning.</p>
+        </div>
+        <div class="pd-cell">
+          <div class="pd-icon">🏆</div>
+          <h4>MENTORSHIP PROGRAM</h4>
+          <p>Access a curated network of 40+ DRAS expert advisors who mentor academy learners through their professional journey.</p>
+        </div>
+        <div class="pd-cell">
+          <div class="pd-icon">🗺️</div>
+          <h4>CAREER PATHWAYS</h4>
+          <p>Structured career maps for Risk Analyst, CRO, CISO, DPO, and AI Ethics Officer roles — with skills gap analysis tools.</p>
+        </div>
+        <div class="pd-cell">
+          <div class="pd-icon">🌐</div>
+          <h4>ALUMNI NETWORK</h4>
+          <p>Join 12,000+ DRAS alumni worldwide. Exclusive events, job board, peer learning circles, and regional chapters.</p>
+        </div>
+        <div class="pd-cell">
+          <div class="pd-icon">📅</div>
+          <h4>MASTERCLASSES</h4>
+          <p>Monthly live masterclasses with global risk leaders, regulatory experts, and technology innovators. Included for all learners.</p>
+        </div>
+        <div class="pd-cell">
+          <div class="pd-icon">📚</div>
+          <h4>RESOURCE LIBRARY</h4>
+          <p>Exclusive access to frameworks, templates, case studies, and research reports curated by DRAS practitioners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENROLL CTA -->
+  <section class="enroll-cta" id="enroll">
+    <div class="container">
+      <div class="enroll-cta-inner">
+        <div class="fade-up">
+          <div class="section-label">Start Learning</div>
+          <h2>INVEST IN<br/><em>YOUR FUTURE</em></h2>
+          <p>Join the next cohort and build expertise that drives organizational resilience and accelerates your career in digital risk management.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="advisory.html" class="btn-outline-custom">Explore Advisory</a>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:0.15s">
+          <div class="form-box">
+            <h4>REGISTER INTEREST</h4>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name"/>
+            </div>
+            <div class="form-group">
+              <label>Work Email</label>
+              <input type="email" placeholder="you@company.com"/>
+            </div>
+            <div class="form-group">
+              <label>Area of Interest</label>
+              <select>
+                <option value="">Select a program...</option>
+                <option>Certified Digital Risk Analyst (CDRA)</option>
+                <option>Certified Cyber Resilience Leader (CCRL)</option>
+                <option>Certified AI Governance Professional (CAIG)</option>
+                <option>Enterprise Risk Management Program</option>
+                <option>Individual Course</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Organization</label>
+              <input type="text" placeholder="Company or Institution"/>
+            </div>
+            <button class="btn-primary-custom w-100" style="clip-path:none;width:100%;text-align:center;cursor:pointer;">Submit Interest →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-logo-text">DR<span>A</span>S</div>
+          <p class="tagline">Digital Risk Academy & Advisory. Building resilient digital futures through knowledge and expertise.</p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <div class="footer-col">
+            <h5>Advisory</h5>
+            <ul>
+              <li><a href="advisory.html">Risk Audits</a></li>
+              <li><a href="advisory.html">Cyber Resilience</a></li>
+              <li><a href="advisory.html">AI Risk</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <div class="footer-col">
+            <h5>Academy</h5>
+            <ul>
+              <li><a href="#courses">Courses</a></li>
+              <li><a href="#programs">Programs</a></li>
+              <li><a href="#certifications">Certifications</a></li>
+              <li><a href="#prodev">Pro Development</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <div class="footer-col">
+            <h5>Company</h5>
+            <ul>
+              <li><a href="#">About DRAS</a></li>
+              <li><a href="#">Our Experts</a></li>
+              <li><a href="#">Research</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <div class="footer-col">
+            <h5>Contact</h5>
+            <ul>
+              <li><a href="#">hello@dras.io</a></li>
+              <li><a href="#">+1 800 DRAS 001</a></li>
+              <li><a href="#">LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 DRAS — Digital Risk Academy & Advisory. All Rights Reserved.</p>
+        <p>Privacy Policy · Terms of Use</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => obs.observe(el));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.academy-nav a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if(window.scrollY >= s.offsetTop - 200) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if(a.getAttribute('href') === '#' + current) a.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
